@@ -60,5 +60,20 @@ class Database:
             cur.execute(stmt, [delete_id])
             self.commit()
 
+    def get_orders(self, status: str | None):
+        with self.cursor() as cur:
+            query = """
+                SELECT * FROM orders
+                WHERE 1=1
+            """
+            params = []
+
+            if status is not None:
+                query += " AND status = %s"
+                params.append(status)
+
+            cur.execute(query, params)
+            return cur.fetchall()
+
 
 db = Database()
