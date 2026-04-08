@@ -29,6 +29,8 @@ class MainWindow(QWidget, Ui_Form):
             image_name = Path(image_path).name
             shutil.copy2(image_path, f"Pizza/{image_name}")
             db.insert_menu(name, description, price, image_name, category)
+            self.load_menu()
+            QMessageBox.information(self, "Успех", "Добавлено новое блюдо")
 
     def update_menu_item(self):
         pass
@@ -37,6 +39,11 @@ class MainWindow(QWidget, Ui_Form):
         pass
 
     def load_menu(self):
+        while self.menu_layout.count():
+            widget = self.menu_layout.takeAt(0).widget()
+            if widget is not None:
+                widget.deleteLater()
+
         menu = db.select("menu_items")
         for item in menu:
             menu_item = MenuItem(item)
