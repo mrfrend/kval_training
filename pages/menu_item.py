@@ -16,3 +16,6 @@ class MenuItem(QWidget, Ui_Form):
         self.name.setText(self.item["name"])
         self.price.setText(str(self.item["price"]))
 
+    def hide_buttons(self):
+        self.spinBox.hide()
+        self.addButton.hide()
