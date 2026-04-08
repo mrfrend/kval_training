@@ -40,5 +40,19 @@ class Database:
             cur.execute(stmt, [name, description, price, image_path, category])
             self.commit()
 
+    def update_menu(self, item_id, name, description, price, image_path, category):
+        with self.cursor() as cur:
+            stmt = """
+                UPDATE menu_items
+                SET name = %s,
+                description = %s,
+                price = %s,
+                image = %s,
+                category = %s
+                WHERE id = %s
+            """
+            cur.execute(stmt, [name, description, price, image_path, category, item_id])
+            self.commit()
+
 
 db = Database()

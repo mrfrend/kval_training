@@ -41,11 +41,17 @@ class MainWindow(QWidget, Ui_Form):
 
         menu_dialog = MenuDialog(item)
         if menu_dialog.exec() == QDialog.DialogCode.Accepted:
-            pass
+            name, description, price, image_path, category = menu_dialog.get_data()
+            image_name = Path(image_path).name
+            # Осталось ли имя файла тем же  и не тот же ли этот файл
+            if item['image'] != image_name:
+                shutil.copy2(image_path, f"Pizza/{image_name}")
+            db.update_menu(item["id"], name, description, price, image_name, category)
+            self.load_menu()
+            QMessageBox.information(self, "Успех", "Отредактировано блюдо")
 
     def delete_menu_item(self):
         pass
-
     def load_menu(self):
         while self.menu_layout.count():
             widget = self.menu_layout.takeAt(0).widget()
