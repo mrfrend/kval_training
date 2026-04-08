@@ -11,6 +11,7 @@ class MainWindow(QWidget, Ui_Form):
     def __init__(self, user: dict | None = None) -> None:
         super().__init__()
         self.user = user
+        self.selected = None
         self.setupUi(self)
 
         if self.user is None or self.user["role_id"] != 1:
@@ -33,7 +34,14 @@ class MainWindow(QWidget, Ui_Form):
             QMessageBox.information(self, "Успех", "Добавлено новое блюдо")
 
     def update_menu_item(self):
-        menu_dialog = MenuDialog()
+        item = self.selected
+        if item is None:
+            QMessageBox.critical(self, "Ошибка", "Выберите блюдо для редактирования!")
+            return
+
+        menu_dialog = MenuDialog(item)
+        if menu_dialog.exec() == QDialog.DialogCode.Accepted:
+            pass
 
     def delete_menu_item(self):
         pass
@@ -47,9 +55,13 @@ class MainWindow(QWidget, Ui_Form):
         menu = db.select("menu_items")
         for item in menu:
             menu_item = MenuItem(item)
+            menu_item.clicked.connect(self.on_menu_item_clicked)
             if self.user is None:
                 menu_item.hide_buttons()
             self.menu_layout.addWidget(menu_item)
+
+    def on_menu_item_clicked(self, item: dict):
+        self.selected = item
 
 
 if __name__ == "__main__":
