@@ -54,5 +54,11 @@ class Database:
             cur.execute(stmt, [name, description, price, image_path, category, item_id])
             self.commit()
 
+    def delete(self, table_name: str, delete_id: int):
+        with self.cursor() as cur:
+            stmt = f"DELETE FROM {table_name} WHERE id = %s"
+            cur.execute(stmt, [delete_id])
+            self.commit()
+
 
 db = Database()
