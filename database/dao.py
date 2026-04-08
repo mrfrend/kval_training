@@ -1,0 +1,35 @@
+import pymysql as pms
+
+
+class Database:
+    def __init__(self) -> None:
+        self.conn = pms.connect(
+            host="localhost",
+            password="",
+            user="root",
+            database="training_pizzeria",
+            cursorclass=pms.cursors.DictCursor,
+        )
+
+    def cursor(self):
+        return self.conn.cursor()
+
+    def commit(self):
+        self.conn.commit()
+
+    def login(self, username: str, password: str):
+        with self.cursor() as cur:
+            cur.execute(
+                "SELECT * FROM users WHERE username = %s AND password = %s",
+                [username, password],
+            )
+            result = cur.fetchone()
+            return result
+
+    def select(self, table_name: str):
+        with self.cursor() as cur:
+            cur.execute(f"SELECT * FROM {table_name}")
+            return cur.fetchall()
+
+
+db = Database()
