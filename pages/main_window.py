@@ -33,7 +33,7 @@ class MainWindow(QWidget, Ui_Form):
             QMessageBox.information(self, "Успех", "Добавлено новое блюдо")
 
     def update_menu_item(self):
-        pass
+        menu_dialog = MenuDialog()
 
     def delete_menu_item(self):
         pass

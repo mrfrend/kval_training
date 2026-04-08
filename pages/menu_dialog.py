@@ -5,12 +5,23 @@ from pathlib import Path
 
 
 class MenuDialog(QDialog, Ui_Dialog):
-    def __init__(self) -> None:
+    def __init__(self, item: dict | None = None) -> None:
         super().__init__()
         self.setupUi(self)
+        self.item = item
+        if self.item is not None:
+            self.set_data()
         self.categoryComboBox.addItems(["Пицца", "Закуски", "Салаты"])
         self.uploadImagebutton.clicked.connect(self.upload_image)
-        self.actionButton.clicked.connect(self.accept) # Встроенный
+        self.actionButton.clicked.connect(self.accept)  # Встроенный
+
+    def set_data(self):
+        if self.item is not None:
+            self.nameLineEdit.setText(self.item["name"])
+            self.descriptionText.setText(self.item["description"])
+            self.priceDoubleSpinBox.setValue(self.item["price"])
+            self.imageLineEdit.setText(self.item["image"])
+            self.categoryComboBox.setCurrentText(self.item["category"])
 
     def upload_image(self):
         file_path, _ = QFileDialog.getOpenFileName(self, "Выбор изображения", None)
