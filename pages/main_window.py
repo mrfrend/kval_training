@@ -1,7 +1,10 @@
-from PyQt6.QtWidgets import QApplication, QWidget, QMessageBox
+from PyQt6.QtWidgets import QApplication, QWidget, QMessageBox, QDialog
 from py_ui.main_window import Ui_Form
 from database.dao import db
 from pages.menu_item import MenuItem
+from pages.menu_dialog import MenuDialog
+from pathlib import Path
+import shutil
 
 
 class MainWindow(QWidget, Ui_Form):
@@ -14,6 +17,24 @@ class MainWindow(QWidget, Ui_Form):
             self.admin_widget.hide()
 
         self.load_menu()
+
+        self.addButton.clicked.connect(self.add_menu_item)
+        self.updateButton.clicked.connect(self.update_menu_item)
+        self.deleteButton.clicked.connect(self.delete_menu_item)
+
+    def add_menu_item(self):
+        menu_dialog = MenuDialog()
+        if menu_dialog.exec() == QDialog.DialogCode.Accepted:
+            name, description, price, image_path, category = menu_dialog.get_data()
+            image_name = Path(image_path).name
+            shutil.copy2(image_path, f"Pizza/{image_name}")
+            db.insert_menu(name, description, price, image_name, category)
+
+    def update_menu_item(self):
+        pass
+
+    def delete_menu_item(self):
+        pass
 
     def load_menu(self):
         menu = db.select("menu_items")

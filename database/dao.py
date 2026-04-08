@@ -31,5 +31,14 @@ class Database:
             cur.execute(f"SELECT * FROM {table_name}")
             return cur.fetchall()
 
+    def insert_menu(self, name, description, price, image_path, category):
+        with self.cursor() as cur:
+            stmt = """
+                INSERT INTO menu_items(name, description, price, image, category)
+                VALUES (%s, %s, %s, %s, %s)
+            """
+            cur.execute(stmt, [name, description, price, image_path, category])
+            self.commit()
+
 
 db = Database()
