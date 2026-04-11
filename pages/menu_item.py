@@ -7,6 +7,7 @@ from database.dao import db
 
 class MenuItem(QWidget, Ui_Form):
     clicked = pyqtSignal(dict)
+
     def __init__(self, item: dict) -> None:
         super().__init__()
         self.item = item
@@ -17,11 +18,14 @@ class MenuItem(QWidget, Ui_Form):
         self.image_label.setPixmap(pixmap)
         self.name.setText(self.item["name"])
         self.price.setText(str(self.item["price"]))
-    
+
     def mousePressEvent(self, a0):
         self.clicked.emit(self.item)
         return super().mousePressEvent(a0)
 
     def hide_buttons(self):
         self.spinBox.hide()
+        self.addButton.hide()
+
+    def hide_add_button(self):
         self.addButton.hide()

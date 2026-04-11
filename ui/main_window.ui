@@ -7,7 +7,7 @@
     <x>0</x>
     <y>0</y>
     <width>567</width>
-    <height>423</height>
+    <height>471</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -17,7 +17,7 @@
    <item>
     <widget class="QTabWidget" name="tabWidget">
      <property name="currentIndex">
-      <number>2</number>
+      <number>1</number>
      </property>
      <widget class="QWidget" name="menu_tab">
       <attribute name="title">
@@ -98,29 +98,43 @@
       </attribute>
       <layout class="QVBoxLayout" name="verticalLayout_7">
        <item>
-        <widget class="QScrollArea" name="scrollArea">
-         <property name="widgetResizable">
-          <bool>true</bool>
+        <widget class="QLabel" name="cart_label">
+         <property name="font">
+          <font>
+           <pointsize>14</pointsize>
+           <weight>75</weight>
+           <bold>true</bold>
+          </font>
          </property>
-         <widget class="QWidget" name="scrollAreaWidgetContents_2">
-          <property name="geometry">
-           <rect>
-            <x>0</x>
-            <y>0</y>
-            <width>523</width>
-            <height>176</height>
-           </rect>
-          </property>
-          <layout class="QVBoxLayout" name="verticalLayout_4">
-           <item>
-            <layout class="QVBoxLayout" name="user_order_layout"/>
-           </item>
-          </layout>
-         </widget>
+         <property name="text">
+          <string>Корзина</string>
+         </property>
         </widget>
        </item>
        <item>
         <layout class="QVBoxLayout" name="my_orders_layout">
+         <item>
+          <widget class="QScrollArea" name="cartScrollArea">
+           <property name="widgetResizable">
+            <bool>true</bool>
+           </property>
+           <widget class="QWidget" name="scrollAreaWidgetContents_2">
+            <property name="geometry">
+             <rect>
+              <x>0</x>
+              <y>0</y>
+              <width>521</width>
+              <height>144</height>
+             </rect>
+            </property>
+            <layout class="QVBoxLayout" name="verticalLayout_4">
+             <item>
+              <layout class="QVBoxLayout" name="user_order_layout"/>
+             </item>
+            </layout>
+           </widget>
+          </widget>
+         </item>
          <item>
           <widget class="QLabel" name="total_order_label">
            <property name="sizePolicy">
@@ -128,6 +142,13 @@
              <horstretch>0</horstretch>
              <verstretch>0</verstretch>
             </sizepolicy>
+           </property>
+           <property name="font">
+            <font>
+             <pointsize>10</pointsize>
+             <weight>75</weight>
+             <bold>true</bold>
+            </font>
            </property>
            <property name="text">
             <string>Итоговая цена: </string>
@@ -142,7 +163,21 @@
           </widget>
          </item>
          <item>
-          <widget class="QScrollArea" name="scrollArea_2">
+          <widget class="QLabel" name="my_orders_label">
+           <property name="font">
+            <font>
+             <pointsize>14</pointsize>
+             <weight>75</weight>
+             <bold>true</bold>
+            </font>
+           </property>
+           <property name="text">
+            <string>Мои заказы:</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QScrollArea" name="my_orders_scroll">
            <property name="widgetResizable">
             <bool>true</bool>
            </property>
@@ -152,7 +187,7 @@
               <x>0</x>
               <y>0</y>
               <width>521</width>
-              <height>125</height>
+              <height>144</height>
              </rect>
             </property>
             <layout class="QVBoxLayout" name="verticalLayout_6">

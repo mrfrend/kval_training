@@ -1,5 +1,5 @@
 import pymysql as pms
-
+import datetime
 
 class Database:
     def __init__(self) -> None:
@@ -73,6 +73,23 @@ class Database:
                 params.append(status)
 
             cur.execute(query, params)
+            return cur.fetchall()
+    
+    def create_order(self, user_id: int, order_date: datetime.date, total: float, items: list[tuple[int, int]]):
+        with self.cursor() as cur:
+            # Создать сам заказ
+            cur.execute("INSERT INTO orders (user_id, order_date, total_amount) VALUES (%s, %s, %s)", [user_id, order_date, total])
+            order_id = cur.lastrowid
+            
+            # Добавить позиции в заказ
+            for item_id, quantity in items:
+                cur.execute("INSERT INTO order_items (order_id, item_id, quantity) VALUES (%s, %s, %s)", [order_id, item_id, quantity])
+            
+            self.commit()
+            return order_id
+    def get_user_orders(self, user_id: int):
+        with self.cursor() as cur:
+            cur.execute("SELECT * FROM orders WHERE user_id = %s", [user_id])
             return cur.fetchall()
 
 
