@@ -40,7 +40,7 @@ CREATE TABLE order_items (
     item_id INT NOT NULL,
     quantity INT NOT NULL,
     FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE,
-    FOREIGN KEY (item_id) REFERENCES users(id) ON DELETE CASCADE
+    FOREIGN KEY (item_id) REFERENCES  menu_items(id) ON DELETE CASCADE
 );
 
 INSERT INTO roles(name) VALUES
