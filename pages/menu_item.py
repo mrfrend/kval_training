@@ -12,10 +12,12 @@ class MenuItem(QWidget, Ui_Form):
         super().__init__()
         self.item = item
         self.setupUi(self)
-
-        image_path = f"Pizza/{self.item['image']}"
-        pixmap = QPixmap(image_path).scaled(100, 100)
-        self.image_label.setPixmap(pixmap)
+        
+        if self.item['image']: # Проверяем, есть ли изображение
+            image_path = f"Pizza/{self.item['image']}"
+            pixmap = QPixmap(image_path).scaled(100, 100)
+            self.image_label.setPixmap(pixmap)
+        
         self.name.setText(self.item["name"])
         self.price.setText(str(self.item["price"]))
 
