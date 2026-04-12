@@ -57,18 +57,24 @@ class MainWindow(QWidget, Ui_Form):
     def add_menu_item(self):
         menu_dialog = MenuDialog()
         if menu_dialog.exec() == QDialog.DialogCode.Accepted:
-            name, description, price, image_path, category = menu_dialog.get_data() # В нашем случае, блюдо может быть без картинки,
+            name, description, price, image_path, category = (
+                menu_dialog.get_data()
+            )  # В нашем случае, блюдо может быть без картинки,
             # поэтому пользователь может не указывать путь
-            if image_path: # Если пользователь выбрал изображение, копируем его в папку
-                image_name = Path(image_path).name # Это мы сохраняем в БД
+            if image_path:  # Если пользователь выбрал изображение, копируем его в папку
+                image_name = Path(image_path).name  # Это мы сохраняем в БД
                 new_image_path = f"Pizza/{image_name}"
                 if not Path(new_image_path).samefile(image_path):
-                # Проверяем, не является ли новый путь тем же файлом, что и исходный.
-                # Важно для избежания ошибок при копировании с использованием shutil.copy2
-                    shutil.copy2(image_path, new_image_path) # Только тогда мы можем спокойно копировать
-            else: # Если пользователь не выбрал изображение, image_name остается None
+                    # Проверяем, не является ли новый путь тем же файлом, что и исходный.
+                    # Важно для избежания ошибок при копировании с использованием shutil.copy2
+                    shutil.copy2(
+                        image_path, new_image_path
+                    )  # Только тогда мы можем спокойно копировать
+            else:  # Если пользователь не выбрал изображение, image_name остается None
                 image_name = None
-            db.insert_menu(name, description, price, image_name, category) # Вставляем блюдо в базу данных (None преобразуется в NULL)
+            db.insert_menu(
+                name, description, price, image_name, category
+            )  # Вставляем блюдо в базу данных (None преобразуется в NULL)
             self.load_menu()
             QMessageBox.information(self, "Успех", "Добавлено новое блюдо")
 
@@ -84,7 +90,9 @@ class MainWindow(QWidget, Ui_Form):
             if image_path:
                 image_name = Path(image_path).name
                 new_image_path = f"Pizza/{image_name}"
-                if not Path(new_image_path).samefile(image_path):
+                if item["image"] != image_name and not Path(new_image_path).samefile(
+                    image_path
+                ):
                     shutil.copy2(image_path, new_image_path)
             else:
                 image_name = None
